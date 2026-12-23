@@ -2,8 +2,8 @@
 // see README.md for details
 
 describe('Login', () => {
-    const email = Cypress.env('email')
-    const password = Cypress.env('password')
+    const email = Cypress.expose('email')
+    const password = Cypress.expose('password')
 
     beforeEach(() => {
         // Test cleanup
