@@ -1,8 +1,8 @@
 
 
 describe('Login', () => {
-    const email = Cypress.env('email')
-    const password = Cypress.env('password')
+    const email = Cypress.expose('email')
+    const password = Cypress.expose('password')
 
     beforeEach(() => {
         // Reset the database before each test via the API (check api-testing branch for more info related to interacting with the API)
