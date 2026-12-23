@@ -1,7 +1,7 @@
 /* Feature: Login functionality */
 
-const email = Cypress.env('email')
-const password = Cypress.env('password')
+const email = Cypress.expose('email')
+const password = Cypress.expose('password')
 
 describe('Scenario: Login with valid credentials', () => {
     before(() => {
