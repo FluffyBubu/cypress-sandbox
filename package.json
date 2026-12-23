@@ -5,59 +5,78 @@
   "license": "ISC",
   "scripts": {
     "start": "grunt dev && node index.js",
-    "cy:open": "npx cypres open"
+    "cy:open": "npx cypress open"
   },
   "browser": {
     "vue": "vue/dist/vue.common.js"
   },
   "devDependencies": {
     "@4tw/cypress-drag-drop": "^1.4.0",
-    "@babel/core": "^7.12.10",
+    "@babel/core": "^7.29.21",
     "@babel/preset-env": "^7.12.10",
-    "@badeball/cypress-cucumber-preprocessor": "^18.0.1",
-    "@bahmutov/cypress-esbuild-preprocessor": "^2.2.0",
-    "@cypress/browserify-preprocessor": "latest",
-    "@cypress/code-coverage": "^3.8.7",
-    "@cypress/webpack-preprocessor": "^5.17.1",
-    "@types/node": "^14.14.11",
-    "axios": "^0.21.1",
+    "@badeball/cypress-cucumber-preprocessor": "^28.0.1",
+    "@bahmutov/cypress-esbuild-preprocessor": "^2.2.8",
+    "@cypress/code-coverage": "^4.1.4",
+    "@types/node": "^22.0.0",
+    "axios": "^0.36.0",
     "babel-eslint": "^10.1.0",
     "babel-plugin-istanbul": "^6.0.0",
     "babelify": "^10.0.0",
     "browserify": "^17.0.0",
     "chai-moment-string": "^1.0.0",
     "clipboardy": "^2.3.0",
-    "connect-busboy": "0.0.2",
+    "connect-busboy": "^1.0.0",
     "connect-history-api-fallback": "^1.6.0",
-    "cypress": "^12.14.0",
+    "cypress": "^16.7.0",
     "cypress-file-upload": "^4.1.1",
-    "cypress-real-events": "^1.1.0",
-    "esbuild": "^0.18.4",
+    "cypress-real-events": "^1.15.1",
+    "esbuild": "^0.28.2",
     "eslint": "^7.4.0",
     "eslint-config-airbnb-base": "^14.2.0",
     "eslint-plugin-import": "^2.22.0",
     "eslint-plugin-vue": "^6.2.2",
     "fs-extra": "^9.0.1",
-    "grunt": "^1.0.1",
-    "grunt-browserify": "^5.3.0",
-    "grunt-contrib-sass": "^1.0.0",
+    "grunt": "^1.6.3",
+    "grunt-browserify": "^6.0.0",
+    "grunt-contrib-sass": "^2.0.0",
     "grunt-contrib-watch": "^1.1.0",
-    "json-server": "^0.16.1",
-    "json-server-auth": "^1.2.1",
-    "lodash": "^4.17.20",
-    "moment": "^2.27.0",
+    "json-server": "^0.17.4",
+    "json-server-auth": "^2.1.0",
+    "lodash": "^4.18.1",
+    "moment": "^2.31.0",
     "nocache": "^2.1.0",
     "require-uncached": "^2.0.0",
     "sass": "^1.26.8",
     "sendmail": "^1.6.1",
-    "socket.io": "^2.3.0",
-    "typescript": "latest",
+    "socket.io": "^4.8.4",
+    "socket.io-client": "^4.8.4",
+    "typescript": "^5.9.3",
     "vue": "^2.6.11",
     "vue-focus": "^0.1.1",
     "vue-router": "^3.3.2",
     "vue-shortkey": "^3.1.7",
-    "vue-socket.io-extended": "^4.0.4",
+    "vue-socket.io-extended": "^4.2.0",
     "vue2-dropzone": "^3.6.0",
     "vuedraggable": "^2.23.2"
+  },
+  "overrides": {
+    "jsonwebtoken": "^9.0.3",
+    "globule": {
+      "minimatch": "^3.1.5"
+    },
+    "tiny-lr": {
+      "qs": "^6.16.3"
+    },
+    "nyc": {
+      "glob": "^15.0.9",
+      "minimatch": "^11.0.22"
+    },
+    "@badeball/cypress-cucumber-preprocessor": {
+      "glob": "^15.0.9",
+      "minimatch": "^11.0.22"
+    },
+    "@cucumber/cucumber": {
+      "semver": "^7.8.6"
+    }
   }
 }
