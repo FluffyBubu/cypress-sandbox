@@ -21,7 +21,7 @@ module.exports = defineConfig({
     baseUrl: "http://localhost:3000",
     chromeWebSecurity: false,
   },
-  env: {
+  expose: {
     email: 'foo@bar.com',
     password: '123456'
   },

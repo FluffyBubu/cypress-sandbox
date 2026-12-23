@@ -3,7 +3,7 @@ import { Given, When, Then, Before, DataTable } from "@badeball/cypress-cucumber
 Before(() => {
   cy.api_resetDb().its('status').should('equal', 204)
 
-  cy.api_createUser(Cypress.env('email'), Cypress.env('password')).its('status').should('equal', 201)
+  cy.api_createUser(Cypress.expose('email'), Cypress.expose('password')).its('status').should('equal', 201)
 
   cy.intercept('POST', '**/login').as('login_POST')
 })
