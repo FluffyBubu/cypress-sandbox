@@ -5,7 +5,7 @@ jobs:
     # use the reusable workflow to check out the code, install dependencies
     # and run the Cypress tests
     # https://github.com/bahmutov/cypress-workflows
-    uses: bahmutov/cypress-workflows/.github/workflows/standard.yml@v1
+    uses: bahmutov/cypress-workflows/.github/workflows/standard.yml@v2
     with:
       start: npm start
       wait-on: 'http://localhost:3000'
