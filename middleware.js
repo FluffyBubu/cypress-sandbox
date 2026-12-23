@@ -155,7 +155,7 @@ module.exports = (req, res, next) => {
 
     let fstream;
     req.pipe(req.busboy);
-    req.busboy.on('file', (fieldname, file, filename) => {
+    req.busboy.on('file', (fieldname, file, { filename }) => {
       fstream = fs.createWriteStream(`${__dirname}/public/uploaded/${name}_${filename}`);
       file.pipe(fstream);
       fstream.on('close', () => {
