@@ -156,10 +156,12 @@ module.exports = (req, res, next) => {
     let fstream;
     req.pipe(req.busboy);
     req.busboy.on('file', (fieldname, file, { filename }) => {
-      fstream = fs.createWriteStream(`${__dirname}/public/uploaded/${name}_${filename}`);
+      // taskid and filename come from the client, so strip any directory parts
+      const savedName = path.basename(`${name}_${filename}`.replace(/\\/g, '/'));
+      fstream = fs.createWriteStream(path.join(__dirname, 'public', 'uploaded', savedName));
       file.pipe(fstream);
       fstream.on('close', () => {
-        res.status(201).jsonp({ path: `/public/uploaded/${name}_${filename}` });
+        res.status(201).jsonp({ path: `/public/uploaded/${savedName}` });
       });
     });
 
