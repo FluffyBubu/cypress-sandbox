@@ -41,7 +41,7 @@
     "json-server-auth": "^2.1.0",
     "lodash": "^4.18.1",
     "moment": "^2.31.0",
-    "nocache": "^2.1.0",
+    "nocache": "^4.0.0",
     "require-uncached": "^2.0.0",
     "sass": "^1.26.8",
     "sendmail": "^1.6.1",
