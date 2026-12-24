@@ -22,7 +22,7 @@
     "babelify": "^10.0.0",
     "browserify": "^17.0.0",
     "chai-moment-string": "^1.0.0",
-    "clipboardy": "^2.3.0",
+    "clipboardy": "^5.3.2",
     "connect-busboy": "^1.0.0",
     "connect-history-api-fallback": "^1.6.0",
     "cypress": "^16.7.0",
