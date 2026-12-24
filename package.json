@@ -26,7 +26,7 @@
     "cypress-file-upload": "^4.1.1",
     "cypress-real-events": "^1.15.1",
     "dropzone": "^6.3.5",
-    "eslint": "^7.4.0",
+    "eslint": "^10.17.0",
     "eslint-config-airbnb-base": "^15.0.0",
     "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-vue": "^6.2.2",
