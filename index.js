@@ -8,10 +8,14 @@ const defaults = jsonServer.defaults({ static: '.' });
 const busboy = require('connect-busboy');
 const history = require('connect-history-api-fallback');
 const middleware = require('./middleware');
+const { blockBypasses } = require('./auth');
 
 const router = jsonServer.router('./public/data/data.json');
 
 server.db = router.db;
+// Never send password hashes to the client
+server.set('json replacer', (key, value) => (key === 'password' ? undefined : value));
+server.use(blockBypasses);
 server.use(history());
 server.use(defaults);
 server.use(nocache());

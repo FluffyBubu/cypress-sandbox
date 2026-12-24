@@ -2,6 +2,7 @@ const moment = require('moment');
 const sendmail = require('sendmail')();
 const path = require('path'); // used for file path
 const fs = require('fs-extra');
+const { verifyToken } = require('./auth');
 const socket = require('socket.io-client')('http://localhost:3000');
 
 function randomId() {
@@ -28,24 +29,17 @@ module.exports = (req, res, next) => {
     });
   };
 
-  const parseJWT = function () {
-    if (req.headers.hasOwnProperty('authorization')) {
-      const base64Url = req.headers.authorization.split('.')[1];
-      const base64 = base64Url.replace('-', '+').replace('_', '/');
-      return JSON.parse(Buffer.from(base64, 'base64'));
-    }
-
-    return false;
-  };
-
   const { db } = req.app;
-  const userData = parseJWT();
-  const userId = parseInt(userData.sub);
+  const userData = verifyToken(req.headers.authorization);
+  const userId = userData ? parseInt(userData.sub) : NaN;
 
   db.assign(require('require-uncached')('./public/data/data.json')).write();
 
   // create board
   if (req.method === 'POST' && req.path === '/boards') {
+    // with an invalid or expired login, don't turn a private board into a public one
+    if (req.headers.authorization && !userData) return unauthorized();
+
     req.body.user = userId || 0;
     req.body.id = randomId();
     req.body.starred = false;
