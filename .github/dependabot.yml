@@ -22,9 +22,6 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "@babel/preset-env"
         update-types: ["version-update:semver-major"]
-      # 10.x requires ESLint 8.57 or newer
-      - dependency-name: "eslint-plugin-vue"
-        update-types: ["version-update:semver-major"]
   - package-ecosystem: "github-actions"
     directory: "/" # Covers .github/workflows
     schedule:
