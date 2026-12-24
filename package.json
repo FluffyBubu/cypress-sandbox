@@ -43,7 +43,7 @@
     "moment": "^2.31.0",
     "nocache": "^2.1.0",
     "require-uncached": "^2.0.0",
-    "sass": "^1.26.8",
+    "sass": "^2.2.0",
     "sendmail": "^1.6.1",
     "socket.io": "^4.8.4",
     "socket.io-client": "^4.8.4",
