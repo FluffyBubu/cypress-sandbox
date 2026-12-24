@@ -20,27 +20,49 @@ function verifyToken(authorization = '') {
   }
 }
 
-const blockedPaths = [
-  /^(\/public)?\/data(\/|$)/i, // the data file
-  /^(\/api)?\/db\/?$/i, // json-server's dump of the whole database
-  /^(\/api)?\/[640]{3}(\/|$)/ // json-server-auth's internal routes, some skip the login check
-];
-
-// Blocks ways around the login. The path is decoded and normalized first,
-// because the static file server does the same: /public/dat%61/data.json is
-// still the data file.
-function blockBypasses(req, res, next) {
-  let path;
+// Decodes a path like the static file server and json-server do, so that
+// /public/dat%61/data.json is recognized as the data file. Returns null if the
+// path is malformed.
+function decodePath(path) {
   try {
-    path = posix.normalize(decodeURIComponent(req.path).replace(/\\/g, '/'));
+    return decodeURIComponent(path).replace(/\\/g, '/').toLowerCase();
   } catch (error) {
-    return res.sendStatus(400);
+    return null;
   }
-  if (blockedPaths.some(blocked => blocked.test(path))) return res.sendStatus(404);
+}
 
-  // json-server would act on this after the login check has seen another method
-  delete req.headers['x-http-method-override'];
+// Keeps the static file server from handing out the data file
+function blockDataFile(req, res, next) {
+  const path = decodePath(req.path);
+  if (path === null) return res.sendStatus(400);
+  if (/^(\/public)?\/data(\/|$)/.test(posix.normalize(path))) return res.sendStatus(404);
   next();
 }
 
-module.exports = { verifyToken, blockBypasses };
+// Only lets users reach their own record. This has to run right before the
+// json-server router: by then every rewrite has happened, so it doesn't matter
+// which URL or method the request came in with.
+function protectUsers(req, res, next) {
+  const path = decodePath(req.path);
+  if (path === null) return res.sendStatus(400);
+
+  const segments = path.split(/[/?#]+/).filter(Boolean);
+  const related = [].concat(req.query._expand || [], req.query._embed || []);
+
+  // json-server's dump of the whole database
+  if (segments.includes('db')) return res.sendStatus(404);
+
+  // users attached to other records
+  if (related.some(name => /^users?$/i.test(name))) return res.sendStatus(403);
+
+  if (segments.includes('users')) {
+    const claims = verifyToken(req.headers.authorization);
+    if (!claims) return res.sendStatus(401);
+    if (segments.length !== 2 || segments[0] !== 'users' || segments[1] !== claims.sub) {
+      return res.sendStatus(403);
+    }
+  }
+  next();
+}
+
+module.exports = { verifyToken, blockDataFile, protectUsers };

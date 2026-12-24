@@ -48,14 +48,22 @@ describe('Session', () => {
 
     it('should not expose the database', () => {
         ['/db', '/api/db', '/public/data/data.json', '/public/dat%61/data.json'].forEach((url) => {
-            cy.request({ url, failOnStatusCode: false }).its('status').should('equal', 404)
+            cy.request({ url, headers: { accept: 'application/json' }, failOnStatusCode: false })
+                .its('status').should('equal', 404)
+        })
+    })
+
+    it('should not list users', () => {
+        ['/Users', '/tasks/1/users', '/tasks/1/%75sers'].forEach((url) => {
+            cy.request({ url, headers: { accept: 'application/json' }, failOnStatusCode: false })
+                .its('status').should('equal', 401)
         })
     })
 
     it('should not let anyone change a password without logging in', () => {
-        ['/api/users/1', '/666/users/1', '/api/666/users/1'].forEach((url) => {
+        ['/api/users/1', '/666/users/1', '/api/666/users/1', '/API/666/Users/1'].forEach((url) => {
             cy.request({ method: 'PATCH', url, body: { password: 'changed' }, failOnStatusCode: false })
-                .its('status').should('be.oneOf', [401, 404])
+                .its('status').should('equal', 401)
         })
         cy.request('POST', '/api/login', { email, password }).its('status').should('equal', 200)
     })

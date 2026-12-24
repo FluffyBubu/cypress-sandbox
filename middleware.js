@@ -31,14 +31,17 @@ module.exports = (req, res, next) => {
 
   const { db } = req.app;
   const userData = verifyToken(req.headers.authorization);
-  const userId = userData ? parseInt(userData.sub) : NaN;
 
   db.assign(require('require-uncached')('./public/data/data.json')).write();
+
+  // compare the whole id: parseInt would take a user with the id "1abc" for user 1
+  const currentUser = userData && db.get('users').find(user => String(user.id) === userData.sub).value();
+  const userId = currentUser ? currentUser.id : null;
 
   // create board
   if (req.method === 'POST' && req.path === '/boards') {
     // with an invalid or expired login, don't turn a private board into a public one
-    if (req.headers.authorization && !userData) return unauthorized();
+    if (req.headers.authorization && !currentUser) return unauthorized();
 
     req.body.user = userId || 0;
     req.body.id = randomId();
@@ -166,10 +169,9 @@ module.exports = (req, res, next) => {
 
     if (!userData) return unauthorized();
 
-    const user = db.get('users').find({ id: userId }).value();
-    const result = { user };
+    if (!currentUser) return userNotFound();
 
-    if (!user) return userNotFound();
+    const result = { user: currentUser };
 
     const response = res.status(200).jsonp(result);
 
