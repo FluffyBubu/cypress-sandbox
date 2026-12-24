@@ -82,7 +82,7 @@
             class="TaskModule_description"
 						v-if="currentTask.description"
 						v-show="!editTaskDescription"
-						v-on:click="editTaskDescription = !editTaskDescription"
+						v-on:click="startTaskDescription(currentTask)"
 					>
 						{{ currentTask.description }}
 					</p>
@@ -90,7 +90,7 @@
             class="TaskModule_description"
             data-cy="task-description"
 						v-else
-						v-on:click="editTaskDescription = !editTaskDescription"
+						v-on:click="startTaskDescription(currentTask)"
 						v-show="!editTaskDescription"
 					>
 						Add a description...
@@ -98,7 +98,7 @@
 					<textarea
             class="TextArea"
             data-cy="task-description-input"
-						v-model="currentTask.description"
+						v-model="newTaskDescription"
 						v-show="editTaskDescription"
 						type="text"
 						v-focus="editTaskDescription"
@@ -117,7 +117,7 @@
 						</button>
 						<svg
 							class="Cancel"
-							v-on:click="editTaskDescription = !editTaskDescription"
+							v-on:click="editTaskDescription = false"
 						>
 							<line x1="0" y1="0" x2="15" y2="15"/>
 							<line x1="0" y1="15" x2="15" y2="0"/>

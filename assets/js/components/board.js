@@ -42,19 +42,22 @@ module.exports = {
       }
     },
     taskUpdated(id, message) {
+      // ignore tasks on other boards
+      if (!(message.listId in this.currentLists)) return;
       // find list with ID in board list and update its values
       const updatedData = this.currentLists[message.listId].map(x => (x.id === id ? { ...x, ...message } : x));
       this.currentLists[message.listId] = updatedData;
-      this.currentTask = message;
+      // keep the open task up to date, but don't switch to another one
+      if (this.currentTask.id === id) this.currentTask = message;
     },
     taskDeleted(id, message) {
+      // ignore tasks on other boards
+      if (!(message.listId in this.currentLists)) return;
       // update current list tasks
-      // if (message.listId in this.currentLists) {
       const updatedList = this.currentLists[message.listId].filter( task => {
         return task.id !== id;
       });
       this.currentLists[message.listId] = updatedList;
-      // }
     },
     boardUpdate(id, message) {
       this.currentBoard.name = message.name;
@@ -63,6 +66,7 @@ module.exports = {
   data: function() {
     return {
       editTaskDescription: false,
+      newTaskDescription: '',
       newListTitle: '',
       newTaskTitle: '',
       currentList: {},
@@ -264,6 +268,7 @@ module.exports = {
     // },
     editTask: function(list, task) {
       this.showTaskModule = true;
+      this.editTaskDescription = false;
       this.currentList = list;
       this.currentTask = task;
     },
@@ -294,8 +299,14 @@ module.exports = {
           this.$router.push('/');
         });
     },
+    startTaskDescription: function(task) {
+      // edit a copy, so that cancelling keeps the old description
+      this.newTaskDescription = task.description;
+      this.editTaskDescription = true;
+    },
     saveNewTaskDescription: function(task) {
       this.editTaskDescription = false;
+      task.description = this.newTaskDescription;
       axios
         .patch(`/api/tasks/${task.id}`, {description: task.description});
     },
