@@ -25,7 +25,7 @@
     "cypress-file-upload": "^5.0.8",
     "cypress-real-events": "^1.15.1",
     "dropzone": "^6.3.5",
-    "fs-extra": "^9.0.1",
+    "fs-extra": "^11.4.1",
     "grunt": "^1.6.3",
     "grunt-browserify": "^6.0.0",
     "grunt-contrib-sass": "^2.0.0",
