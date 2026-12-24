@@ -1,10 +1,4 @@
-const Vue = require('vue');
-const Login = require('./login');
-
-Vue.component('Navbar', {
-  components: {
-    'Login': Login
-  },
+module.exports = {
   template: '#navbar',
   data: function() {
     return {
@@ -22,4 +16,4 @@ Vue.component('Navbar', {
       document.location.href = '/';
     },
   }
-});
+};

@@ -343,13 +343,6 @@ nav.Nav .invisible-overlay {
   font-weight: 400;
   font-size: 12px;
   color: #4d4d4d;
-  /* Hide the browser's default checkbox */
-  /* Create a custom checkbox */
-  /* On mouse-over, add a grey background color */
-  /* When the checkbox is checked, add a blue background */
-  /* Create the checkmark/indicator (hidden when not checked) */
-  /* Show the checkmark when checked */
-  /* Style the checkmark/indicator */
 }
 .Task:hover {
   background-color: #F8F9F9;
@@ -380,6 +373,9 @@ nav.Nav .invisible-overlay {
   -ms-user-select: none;
   user-select: none;
 }
+.Task {
+  /* Hide the browser's default checkbox */
+}
 .Task .container input {
   position: absolute;
   -webkit-appearance: none;
@@ -391,6 +387,9 @@ nav.Nav .invisible-overlay {
   left: 0;
   background-color: #eee;
 }
+.Task {
+  /* Create a custom checkbox */
+}
 .Task .checkmark {
   position: absolute;
   top: 0;
@@ -399,19 +398,34 @@ nav.Nav .invisible-overlay {
   width: 16px;
   background-color: #eee;
 }
+.Task {
+  /* On mouse-over, add a grey background color */
+}
 .Task .container:hover input.checkmark {
   background-color: #ccc;
 }
+.Task {
+  /* When the checkbox is checked, add a blue background */
+}
 .Task .container input:checked.checkmark {
   background-color: #0079BF;
+}
+.Task {
+  /* Create the checkmark/indicator (hidden when not checked) */
 }
 .Task .checkmark:after {
   content: "";
   position: absolute;
   display: none;
 }
+.Task {
+  /* Show the checkmark when checked */
+}
 .Task .container input:checked.checkmark:after {
   display: block;
+}
+.Task {
+  /* Style the checkmark/indicator */
 }
 .Task .container .checkmark:after {
   left: 5px;
@@ -662,10 +676,6 @@ nav.Nav .invisible-overlay {
   margin: 4% 0;
   padding: 0;
   overflow: hidden;
-  /* Removes the clear button from date inputs */
-  /* Removes the spin button */
-  /* Always display the drop down caret */
-  /* A few custom styles for date inputs */
 }
 .TaskModule .TaskModule_exit {
   width: 100%;
@@ -806,11 +816,6 @@ nav.Nav .invisible-overlay {
 .TaskModule .dz-drag-hover .dz-message p {
   color: #838C91;
 }
-.TaskModule .imagePreview {
-  width: 100%;
-  display: block;
-  position: relative;
-}
 .TaskModule .imagePreview img {
   max-height: 400px;
   max-width: 300px;
@@ -818,6 +823,11 @@ nav.Nav .invisible-overlay {
   display: block;
   padding-bottom: 14px;
   padding-top: 8px;
+}
+.TaskModule .imagePreview {
+  width: 100%;
+  display: block;
+  position: relative;
 }
 .TaskModule .imagePreview .Cancel {
   position: absolute;
@@ -828,14 +838,26 @@ nav.Nav .invisible-overlay {
 .TaskModule .dz-preview {
   display: none;
 }
+.TaskModule {
+  /* Removes the clear button from date inputs */
+}
 .TaskModule input[type=date]::-webkit-clear-button {
   display: none;
+}
+.TaskModule {
+  /* Removes the spin button */
 }
 .TaskModule input[type=date]::-webkit-inner-spin-button {
   display: none;
 }
+.TaskModule {
+  /* Always display the drop down caret */
+}
 .TaskModule input[type=date]::-webkit-calendar-picker-indicator {
   color: #2c3e50;
+}
+.TaskModule {
+  /* A few custom styles for date inputs */
 }
 .TaskModule input[type=date] {
   appearance: none;
@@ -884,8 +906,6 @@ nav.Nav .invisible-overlay {
   margin: 4% 0;
   padding: 0;
   overflow: hidden;
-  /* On mouse-over, add a grey background color */
-  /* When the checkbox is checked, add a blue background */
 }
 .LoginModule .LoginModule_exit {
   width: 100%;
@@ -961,8 +981,6 @@ nav.Nav .invisible-overlay {
   -moz-user-select: none;
   -ms-user-select: none;
   user-select: none;
-  /* Create a custom checkbox */
-  /* Create the checkmark/indicator (hidden when not checked) */
 }
 .LoginModule .welcomeEmail input {
   position: absolute;
@@ -975,6 +993,9 @@ nav.Nav .invisible-overlay {
   left: 0;
   background-color: #eee;
 }
+.LoginModule .welcomeEmail {
+  /* Create a custom checkbox */
+}
 .LoginModule .welcomeEmail .checkmark {
   position: relative;
   top: 6px;
@@ -984,6 +1005,9 @@ nav.Nav .invisible-overlay {
   background-color: #eee;
   display: inline-block;
   margin-right: 4px;
+}
+.LoginModule .welcomeEmail {
+  /* Create the checkmark/indicator (hidden when not checked) */
 }
 .LoginModule .welcomeEmail .checkmark:after {
   content: "";
@@ -1017,8 +1041,14 @@ nav.Nav .invisible-overlay {
   margin: auto;
   cursor: pointer;
 }
+.LoginModule {
+  /* On mouse-over, add a grey background color */
+}
 .LoginModule .welcomeEmail:hover input.checkmark {
   background-color: #ccc;
+}
+.LoginModule {
+  /* When the checkbox is checked, add a blue background */
 }
 .LoginModule .welcomeEmail input:checked.checkmark {
   background-color: #0079BF;

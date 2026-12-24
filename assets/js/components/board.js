@@ -1,20 +1,16 @@
-const Vue = require('vue');
 const moment = require('moment');
 const axios = require('axios');
-const vueDropzone = require('vue2-dropzone');
-const VueSocketIOExt = require('vue-socket.io-extended');
-const io = require('socket.io-client');
-const socket = io('http://localhost:3000');
-const _ = require('lodash');
 const draggable = require('vuedraggable');
-Vue.use(VueSocketIOExt, socket);
+const sockets = require('../mixins/sockets');
+const vueDropzone = require('./dropzone');
 
-Vue.component('board', {
+module.exports = {
   template: '#trello-board',
   components: {
     vueDropzone,
     draggable
   },
+  mixins: [sockets],
   sockets: {
     listCreated(boardId, message) {
       // check that created list is in current board
@@ -22,7 +18,7 @@ Vue.component('board', {
         // add list to board overview data
         this.currentBoard.lists.push(message);
         // add list to current list data
-        this.$set(this.currentLists, message.id, []);
+        this.currentLists[message.id] = [];
       }
     },
     listUpdated(id, message) {
@@ -37,8 +33,7 @@ Vue.component('board', {
       });
       this.currentBoard.lists = updatedItem;
       // update current lists data
-      const updatedList = _.pick(this.currentLists, id);
-      this.$set(this.currentLists, updatedList);
+      delete this.currentLists[id];
     },
     taskCreated(listId, message) {
       // check that created task is in lists of current board
@@ -97,7 +92,7 @@ Vue.component('board', {
         this.currentBoardName = board.name;
         this.loading = false;
         board.lists.forEach(list => {
-          this.$set(this.currentLists, list.id, board.tasks.filter(task => task.listId === list.id));
+          this.currentLists[list.id] = board.tasks.filter(task => task.listId === list.id);
         });
       });
   },
@@ -136,7 +131,7 @@ Vue.component('board', {
       axios
         .patch(`/api/tasks/${this.currentTask.id}`, { image: path });
 
-      this.$set(this.currentTask, 'image', path);
+      this.currentTask.image = path;
 
     },
     addImageId(file, xhr){
@@ -314,4 +309,4 @@ Vue.component('board', {
       }
     }
   }
-});
+};

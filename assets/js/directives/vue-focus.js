@@ -1,12 +1,10 @@
-const Vue = require('vue');
+const { nextTick } = require('vue');
 
-Vue.directive('focus', {
-  inserted: function (el) {
+module.exports = {
+  mounted(el) {
     el.focus();
   },
-  update: function (el) {
-    Vue.nextTick(function() {
-      el.focus();
-    });
+  updated(el) {
+    nextTick(() => el.focus());
   }
-});
+};

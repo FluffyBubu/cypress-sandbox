@@ -1,16 +1,9 @@
-const Vue = require('vue');
 const axios = require('axios');
-const VueSocketIOExt = require('vue-socket.io-extended');
-const io = require('socket.io-client');
-const socket = io('http://localhost:3000');
-const Navbar = require('./navbar');
-Vue.use(VueSocketIOExt, socket);
+const sockets = require('../mixins/sockets');
 
-Vue.component('board-collection', {
-  components: {
-    'Navbar': Navbar
-  },
+module.exports = {
   template: '#trello-board-collection',
+  mixins: [sockets],
   sockets: {
     boardCreated(message) {
       this.boards.push(message);
@@ -25,7 +18,7 @@ Vue.component('board-collection', {
     boardUpdate(id, message) {
       let updated = this.boards.findIndex( board => board.id === id);
       let board = this.boards[updated];
-      this.$set(this.boards, [updated], { ...board, ...message });
+      this.boards[updated] = { ...board, ...message };
     }
   },
   data: function() {
@@ -76,4 +69,4 @@ Vue.component('board-collection', {
       return starredBoards;
     }
   }
-});
+};

@@ -1,7 +1,6 @@
-const Vue = require('vue');
 const axios = require('axios');
 
-Vue.component('Login', {
+module.exports = {
   template: '#login',
   data: function() {
     return {
@@ -60,7 +59,7 @@ Vue.component('Login', {
           this.$root.showLoginModule = false;
           this.loginCardActive = false;
           this.signupCardActive = false;
-          this.$router.go();
+          this.$router.go(0);
         })
         .catch( r => {
           console.log(r.data);
@@ -83,11 +82,11 @@ Vue.component('Login', {
               .post('/welcomeemail', {
                 email: this.signupEmail
               }).then(() => {
-                this.$router.go();
+                this.$router.go(0);
               });
           } else {
 
-            this.$router.go();
+            this.$router.go(0);
 
           }
 
@@ -102,4 +101,4 @@ Vue.component('Login', {
         });
     }
   }
-});
+};

@@ -141,14 +141,11 @@
           <div v-show="!currentTask.image">
             <h6 class="TaskModule_descriptionTitle" v-show="!currentTask.image">Upload image</h6>
             <vue-dropzone
-            ref="myVueDropzone"
             v-show="!currentTask.image"
             :id="'dropzone' + currentTask.id"
             :options="dropzoneOptions"
-            :destroy-dropzone=true
-            :use-custom-slot=true
-            @vdropzone-sending="addImageId"
-            @vdropzone-success="fileUploaded"
+            @sending="addImageId"
+            @success="fileUploaded"
             >
               <div class="dropzone-custom-content">
                 <svg width="48" height="48" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19,13a1,1,0,0,0-1,1v.38L16.52,12.9a2.79,2.79,0,0,0-3.93,0l-.7.7L9.41,11.12a2.85,2.85,0,0,0-3.93,0L4,12.6V7A1,1,0,0,1,5,6h7a1,1,0,0,0,0-2H5A3,3,0,0,0,2,7V19a3,3,0,0,0,3,3H17a3,3,0,0,0,3-3V14A1,1,0,0,0,19,13ZM5,20a1,1,0,0,1-1-1V15.43l2.9-2.9a.79.79,0,0,1,1.09,0l3.17,3.17,0,0L15.46,20Zm13-1a.89.89,0,0,1-.18.53L13.31,15l.7-.7a.77.77,0,0,1,1.1,0L18,17.21ZM22.71,4.29l-3-3a1,1,0,0,0-.33-.21,1,1,0,0,0-.76,0,1,1,0,0,0-.33.21l-3,3a1,1,0,0,0,1.42,1.42L18,4.41V10a1,1,0,0,0,2,0V4.41l1.29,1.3a1,1,0,0,0,1.42,0A1,1,0,0,0,22.71,4.29Z"/></svg>
@@ -176,8 +173,9 @@
         >
         </div>
 			</div>
-			<draggable class="ListContainer" :list="currentBoard.lists" animation="150" group="lists" @end="sortList">
-        <div class="List" data-cy="list" v-for="(list, index) in currentBoard.lists" :data-id="list.id" :key="list.id">
+			<draggable class="ListContainer" :list="currentBoard.lists" item-key="id" animation="150" group="lists" @end="sortList">
+        <template #item="{ element: list, index }">
+        <div class="List" data-cy="list" :data-id="list.id">
           <input class="Input taskTitle" data-cy="list-name" v-model.lazy="list.title" @change="updateListName(list)" v-on:keyup.enter="$event.target.blur()"></input>
           <div class="dropdown" @click="listDropdown = index">
             <svg class="options" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12,7a2,2,0,1,0-2-2A2,2,0,0,0,12,7Zm0,10a2,2,0,1,0,2,2A2,2,0,0,0,12,17Zm0-7a2,2,0,1,0,2,2A2,2,0,0,0,12,10Z"/></svg>
@@ -193,14 +191,16 @@
           v-cloak
           >
           </div>
-					<draggable class="List_tasks" data-cy="tasks-list" :list="currentLists[list.id]" animation="150" group="{ name: 'tasksList' + index}" @end="sortTask($event, list)" >
-            <div class="Task" data-cy="task" v-for="task in currentLists[list.id]" :key="task.id"
+					<draggable class="List_tasks" data-cy="tasks-list" :list="currentLists[list.id]" item-key="id" animation="150" group="{ name: 'tasksList' + index}" @end="sortTask($event, list)" >
+            <template #item="{ element: task }">
+            <div class="Task" data-cy="task"
               v-on:click.self="editTask(list, task)" :class="overdue(task)">
               <div class="container">
                 <input type="checkbox" data-cy="task-done" class="checkmark" v-model="task.completed" v-on:change="completeTask(task)">
                 <label class="Task_title" data-cy="task-title" :class="{ completed: task.completed }">{{task.title}}</label>
               </div>
             </div>
+            </template>
 					</draggable>
 					<h5
             class="List_addTask"
@@ -219,7 +219,9 @@
 						</svg>
 					</div>
         </div>
+        </template>
 
+        <template #footer>
 				<div class="CreateList" v-bind:class="{ 'CreateList-active': newListInputActive }">
 					<h3 class="CreateList_title" data-cy="add-list" v-show="!newListInputActive" v-on:click="newListInputActive = !newListInputActive">Add a list...</h3>
 					<input class="CreateList_input" data-cy="add-list-input" v-model="newListTitle" type="text" placeholder="Add a list..." v-on:keyup.enter="addList" v-focus="newListInputActive" v-show="newListInputActive"></input>
@@ -231,6 +233,7 @@
 						</svg>
 					</div>
 				</div>
+        </template>
 			</draggable>
 		</div>
 	</div>
@@ -262,7 +265,8 @@
 		<div class="background_container" v-cloak>
 			<h1 class="background_title" v-show="starred(boards).length" >My Starred</h1>
 			<div class="board">
-				<router-link tag="div" class="board_item" v-for="board in starred(boards)" v-on:mouseover.native="showByIndex = board" v-on:mouseout.native="showByIndex = null" :key="board.id" :to="{ path: '/board/' + board.id }">
+				<router-link custom v-slot="{ navigate }" v-for="board in starred(boards)" :key="board.id" :to="{ path: '/board/' + board.id }">
+				<div class="board_item" v-on:click="navigate" v-on:mouseover="showByIndex = board" v-on:mouseout="showByIndex = null">
           <h1 class="board_title">{{ board.name }}</h1>
 					<svg version="1.1" class="Star" data-cy="star"  x="0px" y="0px"
              viewBox="0 0 297 297" v-on:click.stop="updateBoardStarred(board)" v-show="showByIndex === board">
@@ -276,11 +280,13 @@
 							l75.902-12.188c3.095-0.497,5.767-2.438,7.195-5.228L148.5,38.198l35.046,68.421c1.429,2.79,4.101,4.731,7.195,5.228l75.902,12.188
 							L212.404,178.509z"/>
 					</svg>
+				</div>
 				</router-link>
 			</div>
 			<h1 class="background_title">My Boards</h1>
 			<div class="board">
-				<router-link tag="div" class="board_item" data-cy="board-item" :data-id="'board_' + board.id" v-for="board in boards" :key="board.id" :to="{ path: '/board/' + board.id }"  v-on:mouseover.native="showByIndex = board" v-on:mouseout.native="showByIndex = null">
+				<router-link custom v-slot="{ navigate }" v-for="board in boards" :key="board.id" :to="{ path: '/board/' + board.id }">
+				<div class="board_item" data-cy="board-item" :data-id="'board_' + board.id" v-on:click="navigate" v-on:mouseover="showByIndex = board" v-on:mouseout="showByIndex = null">
 					<h1 class="board_title">{{ board.name }}</h1>
 					<svg version="1.1" class="Star" data-cy="star"  x="0px" y="0px"
 						 viewBox="0 0 297 297" v-on:click.stop="updateBoardStarred(board)" v-show="showByIndex === board">
@@ -294,6 +300,7 @@
 							l75.902-12.188c3.095-0.497,5.767-2.438,7.195-5.228L148.5,38.198l35.046,68.421c1.429,2.79,4.101,4.731,7.195,5.228l75.902,12.188
 							L212.404,178.509z"/>
 					</svg>
+				</div>
 				</router-link>
 				<div class="board_newItem" id="new-board" data-cy="create-board" v-bind:class="{ 'board_newItem-active': newBoardInputActive }" v-on:click="toggleNewBoardInput(true)" >
 					<h1 class="board_title" v-show="!newBoardInputActive">Create a board...</h1>
@@ -314,17 +321,19 @@
 
 <template id="navbar">
   <nav class="Nav" v-cloak>
-    <router-link tag="div" class="Nav_boards Nav_button" to="/" v-show="$route.path !== '/'" v-cloak>
-      My Boards
+    <router-link custom v-slot="{ navigate }" to="/">
+      <div class="Nav_boards Nav_button" v-show="$route.path !== '/'" @click="navigate" v-cloak>
+        My Boards
+      </div>
     </router-link>
     <img class="Nav_logo" src="./public/images/trello-logo.png">
-      <div class="Nav_user Nav_button" data-cy="login-menu" v-show="!this.$root.loggedIn.active" @click="openLogin()" v-cloak>
+      <div class="Nav_user Nav_button" data-cy="login-menu" v-show="!$root.loggedIn.active" @click="openLogin()" v-cloak>
         <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" data-name="Layer 1" viewBox="0 0 24 24"><path d="M12,2A10,10,0,0,0,4.65,18.76h0a10,10,0,0,0,14.7,0h0A10,10,0,0,0,12,2Zm0,18a8,8,0,0,1-5.55-2.25,6,6,0,0,1,11.1,0A8,8,0,0,1,12,20ZM10,10a2,2,0,1,1,2,2A2,2,0,0,1,10,10Zm8.91,6A8,8,0,0,0,15,12.62a4,4,0,1,0-6,0A8,8,0,0,0,5.09,16,7.92,7.92,0,0,1,4,12a8,8,0,0,1,16,0A7.92,7.92,0,0,1,18.91,16Z"/></svg>
         Log in
       </div>
-      <div class="Nav_user Nav_button" data-cy="logged-user" v-show="this.$root.loggedIn.active" @click="loginDropdown = !loginDropdown" v-cloak>
+      <div class="Nav_user Nav_button" data-cy="logged-user" v-show="$root.loggedIn.active" @click="loginDropdown = !loginDropdown" v-cloak>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#5aac44"/></svg>
-        {{ this.$root.loggedIn.email }}
+        {{ $root.loggedIn.email }}
         <div id="myDropdown" class="dropdown-content" :class="{ show: loginDropdown }">
           <span @click="logout()">Log out</span>
         </div>
@@ -343,7 +352,7 @@
   <div
       class="Overlay"
       v-on:click.self="closeLogin()"
-      v-show="this.$root.showLoginModule"
+      v-show="$root.showLoginModule"
       v-cloak
     >
       <div class="LoginModule" data-cy="login-module">
@@ -394,7 +403,7 @@
 </template>
 
 <body>
-	<div id="trello-app" v-shortkey="['f2']" @shortkey="toggleTools()">
+	<div id="trello-app">
     <Navbar></Navbar>
     <Login></Login>
     <div id="errorMessage" v-show="errorMessage.show" v-cloak>{{ errorMessage.text }}</div>

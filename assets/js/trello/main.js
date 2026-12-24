@@ -1,26 +1,25 @@
 const axios = require('axios');
 
-const Vue = require('vue');
-const VueRouter = require('vue-router');
-Vue.use(VueRouter);
-Vue.use(require('vue-shortkey'));
+const { createApp } = require('vue');
+const { createRouter, createWebHistory } = require('vue-router');
 
-require('vuedraggable');
-require('./../directives/vue-focus.js');
-require('./../components/collection.js');
-require('./../components/board.js');
+const focus = require('./../directives/vue-focus.js');
+const BoardCollection = require('./../components/collection.js');
+const Board = require('./../components/board.js');
+const Navbar = require('./../components/navbar.js');
+const Login = require('./../components/login.js');
 
-var router = new VueRouter({
-  mode: 'history',
-  base: window.location.pathName,
+const router = createRouter({
+  history: createWebHistory('/'),
   routes: [
-    { path: '*', redirect: '/' },
-    { path: '/', name: 'board-collection', component: Vue.component('board-collection') },
-    { path: '/board/:id', name: 'board', component: Vue.component('board') },
+    { path: '/', name: 'board-collection', component: BoardCollection },
+    { path: '/board/:id', name: 'board', component: Board },
+    { path: '/:pathMatch(.*)*', redirect: '/' },
   ]
 });
 
-const app = new Vue({
+const app = createApp({
+  components: { Navbar, Login },
   data: function() {
     return {
       errorMessage: {
@@ -35,7 +34,19 @@ const app = new Vue({
       tools: false
     };
   },
+  mounted() {
+    window.addEventListener('keydown', this.onKeydown);
+  },
+  beforeUnmount() {
+    window.removeEventListener('keydown', this.onKeydown);
+  },
   methods: {
+    onKeydown: function(event) {
+      if (event.key === 'F2' && !event.repeat) {
+        event.preventDefault();
+        this.toggleTools();
+      }
+    },
     resetAll: function() {
       axios
         .post('/api/reset');
@@ -59,8 +70,10 @@ const app = new Vue({
     toggleTools: function() {
       this.tools = !this.tools;
     },
-  },
-  router
-}).$mount('#trello-app');
+  }
+});
 
-window.app = app;
+app.directive('focus', focus);
+app.use(router);
+
+window.app = app.mount('#trello-app');
