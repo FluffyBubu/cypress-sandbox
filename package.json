@@ -8,7 +8,7 @@
     "cy:open": "npx cypress open"
   },
   "devDependencies": {
-    "@4tw/cypress-drag-drop": "^1.4.0",
+    "@4tw/cypress-drag-drop": "^2.3.1",
     "@babel/core": "^7.29.21",
     "@babel/preset-env": "^7.12.10",
     "@cypress/code-coverage": "^4.1.4",
