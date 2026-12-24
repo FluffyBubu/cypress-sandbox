@@ -7,9 +7,6 @@
     "start": "grunt dev && node index.js",
     "cy:open": "npx cypress open"
   },
-  "browser": {
-    "vue": "vue/dist/vue.common.js"
-  },
   "devDependencies": {
     "@4tw/cypress-drag-drop": "^1.4.0",
     "@babel/core": "^7.29.21",
@@ -28,6 +25,7 @@
     "cypress": "^16.7.0",
     "cypress-file-upload": "^4.1.1",
     "cypress-real-events": "^1.15.1",
+    "dropzone": "^6.3.5",
     "eslint": "^7.4.0",
     "eslint-config-airbnb-base": "^15.0.0",
     "eslint-plugin-import": "^2.32.0",
@@ -39,7 +37,6 @@
     "grunt-contrib-watch": "^1.1.0",
     "json-server": "^0.17.4",
     "json-server-auth": "^2.1.0",
-    "lodash": "^4.18.1",
     "moment": "^2.31.0",
     "nocache": "^4.0.0",
     "require-uncached": "^2.0.0",
@@ -48,13 +45,9 @@
     "socket.io": "^4.8.4",
     "socket.io-client": "^4.8.4",
     "typescript": "^5.9.3",
-    "vue": "^2.6.11",
-    "vue-focus": "^2.1.0",
-    "vue-router": "^3.3.2",
-    "vue-shortkey": "^3.1.7",
-    "vue-socket.io-extended": "^4.2.0",
-    "vue2-dropzone": "^3.6.0",
-    "vuedraggable": "^2.23.2"
+    "vue": "^3.5.48",
+    "vue-router": "^4.6.5",
+    "vuedraggable": "^4.1.0"
   },
   "overrides": {
     "jsonwebtoken": "^9.0.3",

@@ -15,7 +15,15 @@ module.exports = function(grunt) {
         },
       },
       options: {
-        transform: [['babelify']],
+        transform: [
+          ['babelify'],
+          // Browserify can't parse the modern syntax these packages ship with
+          ['babelify', {
+            global: true,
+            only: ['node_modules/vue-router', 'node_modules/@vue/devtools-api'],
+            sourceType: 'unambiguous'
+          }]
+        ],
         watch: true
       }
     },
