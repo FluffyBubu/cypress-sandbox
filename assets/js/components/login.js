@@ -1,4 +1,5 @@
 const axios = require('axios');
+const session = require('../session');
 
 module.exports = {
   template: '#login',
@@ -29,7 +30,8 @@ module.exports = {
           this.$root.loggedIn.active = true;
           this.$root.loggedIn.email = r.data.user.email;
         }).catch( () => {
-          document.cookie = 'trello_token=;expires=Thu, 01 Jan 1970 00:00:00 GMT';
+          delete axios.defaults.headers.common['Authorization'];
+          session.clear();
         });
 
     }
@@ -54,7 +56,7 @@ module.exports = {
         })
         .then( r => {
           axios.defaults.headers.common['Authorization'] = `Bearer ${r.data.accessToken}`;
-          document.cookie = `trello_token=${r.data.accessToken}`;
+          session.save(r.data.accessToken);
           this.$root.loggedIn.email = this.loginEmail;
           this.$root.showLoginModule = false;
           this.loginCardActive = false;
@@ -76,7 +78,7 @@ module.exports = {
       })
         .then( r => {
           axios.defaults.headers.common['Authorization'] = `Bearer ${r.data.accessToken}`;
-          document.cookie = `trello_token=${r.data.accessToken}`;
+          session.save(r.data.accessToken);
           if (this.sendEmails) {
             axios
               .post('/welcomeemail', {

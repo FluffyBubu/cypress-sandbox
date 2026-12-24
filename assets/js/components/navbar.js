@@ -1,3 +1,5 @@
+const session = require('../session');
+
 module.exports = {
   template: '#navbar',
   data: function() {
@@ -12,7 +14,7 @@ module.exports = {
     logout: function () {
       this.$root.loggedIn.active = false;
       // axios.defaults.headers.common['Authorization'] = '';
-      document.cookie = 'trello_token=;expires=Thu, 01 Jan 1970 00:00:00 GMT';
+      session.clear();
       document.location.href = '/';
     },
   }
