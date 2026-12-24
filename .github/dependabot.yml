@@ -9,6 +9,19 @@ updates:
     directory: "/" # Location of package manifests
     schedule:
       interval: "weekly"
+    # These major versions need a planned migration. Minor and patch updates,
+    # and security updates, still come through.
+    ignore:
+      - dependency-name: "vue"
+        update-types: ["version-update:semver-major"]
+      # 5.x is ESM-only, which the Browserify build can't use
+      - dependency-name: "vue-router"
+        update-types: ["version-update:semver-major"]
+      # @cypress/code-coverage and babelify require Babel 7
+      - dependency-name: "@babel/core"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@babel/preset-env"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "github-actions"
     directory: "/" # Covers .github/workflows
     schedule:
