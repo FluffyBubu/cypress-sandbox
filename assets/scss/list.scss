@@ -91,7 +91,7 @@
 	}
 	.List_addTask {
 		width: $list-item-width;
-		padding: 7px (100% - $list-item-width) / 2;
+		padding: 7px (100% - $list-item-width) * 0.5;
 		margin: 0;
 		height: auto;
 		text-align: left;
@@ -108,7 +108,7 @@
 	}
 	.List_newTaskOptions {
 		width: $list-item-width;
-		padding: 10px (100% - $list-item-width) / 2;
+		padding: 10px (100% - $list-item-width) * 0.5;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
