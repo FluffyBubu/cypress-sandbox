@@ -102,7 +102,7 @@
 						v-show="editTaskDescription"
 						type="text"
 						v-focus="editTaskDescription"
-						v-on:keydown.enter.prevent="saveNewTaskDescription"
+						v-on:keydown.enter.prevent="saveNewTaskDescription(currentTask)"
 					></textarea>
 					<div
 						class="TaskModule_options"
@@ -177,17 +177,17 @@
         <template #item="{ element: list, index }">
         <div class="List" data-cy="list" :data-id="list.id">
           <input class="Input taskTitle" data-cy="list-name" v-model.lazy="list.title" @change="updateListName(list)" v-on:keyup.enter="$event.target.blur()"></input>
-          <div class="dropdown" @click="listDropdown = index">
+          <div class="dropdown" @click="listDropdown = list.id">
             <svg class="options" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12,7a2,2,0,1,0-2-2A2,2,0,0,0,12,7Zm0,10a2,2,0,1,0,2,2A2,2,0,0,0,12,17Zm0-7a2,2,0,1,0,2,2A2,2,0,0,0,12,10Z"/></svg>
-            <div id="myDropdown" class="dropdown-content" v-show="listDropdown === index">
-              <span class="delete" @click.self="deleteList(list); listDropdown = false">Delete list</span>
+            <div id="myDropdown" class="dropdown-content" v-show="listDropdown === list.id">
+              <span class="delete" @click.self.stop="deleteList(list); listDropdown = false">Delete list</span>
               <span data-cy="copy-list-properties" @click.self="copyProperties(list)">Copy properties</span>
             </div>
           </div>
           <div
           class="invisible-overlay"
           @click.self="listDropdown = false"
-          v-show="listDropdown === index"
+          v-show="listDropdown === list.id"
           v-cloak
           >
           </div>
