@@ -22,7 +22,7 @@
     "connect-busboy": "^1.0.0",
     "connect-history-api-fallback": "^2.0.0",
     "cypress": "^16.7.0",
-    "cypress-file-upload": "^4.1.1",
+    "cypress-file-upload": "^5.0.8",
     "cypress-real-events": "^1.15.1",
     "dropzone": "^6.3.5",
     "fs-extra": "^9.0.1",
