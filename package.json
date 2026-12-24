@@ -12,7 +12,7 @@
     "@babel/core": "^7.29.21",
     "@babel/preset-env": "^7.12.10",
     "@cypress/code-coverage": "^4.1.4",
-    "@types/node": "^22.0.0",
+    "@types/node": "^26.6.12",
     "axios": "^1.22.0",
     "babel-plugin-istanbul": "^6.0.0",
     "babelify": "^10.0.0",
