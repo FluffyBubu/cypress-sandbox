@@ -12,8 +12,7 @@ module.exports = {
       this.boards = message;
     },
     boardDeleted(id) {
-      let deleted = this.boards.findIndex( board => board.id === id);
-      this.boards.splice(deleted, 1);
+      this.boards = this.boards.filter( board => board.id !== id);
     },
     boardUpdate(id, message) {
       let updated = this.boards.findIndex( board => board.id === id);

@@ -3371,7 +3371,7 @@ module.exports = {
 
 function cov_26v3j3638z() {
   var path = "/home/user/cypress-sandbox/assets/js/components/collection.js";
-  var hash = "1c29d38c363777791f96f5625719f0f3c1780bb4";
+  var hash = "577a728da702fe18122463f4c8819f4d0ac82d44";
   var global = new Function("return this")();
   var gcv = "__coverage__";
   var coverageData = {
@@ -3403,7 +3403,7 @@ function cov_26v3j3638z() {
           column: 0
         },
         end: {
-          line: 72,
+          line: 71,
           column: 2
         }
       },
@@ -3430,101 +3430,101 @@ function cov_26v3j3638z() {
       "5": {
         start: {
           line: 15,
-          column: 20
+          column: 6
         },
         end: {
           line: 15,
-          column: 68
+          column: 66
         }
       },
       "6": {
         start: {
           line: 15,
-          column: 52
+          column: 49
         },
         end: {
           line: 15,
-          column: 67
+          column: 64
         }
       },
       "7": {
         start: {
-          line: 16,
-          column: 6
+          line: 18,
+          column: 20
         },
         end: {
-          line: 16,
-          column: 37
+          line: 18,
+          column: 68
         }
       },
       "8": {
         start: {
-          line: 19,
-          column: 20
+          line: 18,
+          column: 52
         },
         end: {
-          line: 19,
-          column: 68
+          line: 18,
+          column: 67
         }
       },
       "9": {
         start: {
           line: 19,
-          column: 52
+          column: 18
         },
         end: {
           line: 19,
-          column: 67
+          column: 38
         }
       },
       "10": {
         start: {
           line: 20,
-          column: 18
+          column: 6
         },
         end: {
           line: 20,
-          column: 38
+          column: 54
         }
       },
       "11": {
         start: {
-          line: 21,
-          column: 6
+          line: 24,
+          column: 4
         },
         end: {
-          line: 21,
-          column: 54
+          line: 30,
+          column: 6
         }
       },
       "12": {
         start: {
-          line: 25,
+          line: 32,
           column: 4
         },
         end: {
-          line: 31,
-          column: 6
+          line: 38,
+          column: 9
         }
       },
       "13": {
         start: {
-          line: 33,
-          column: 4
+          line: 34,
+          column: 17
         },
         end: {
-          line: 39,
-          column: 9
+          line: 34,
+          column: 23
         }
       },
       "14": {
         start: {
-          line: 35,
-          column: 17
+          line: 36,
+          column: 8
         },
         end: {
-          line: 35,
-          column: 23
+          line: 36,
+          column: 29
         }
       },
       "15": {
@@ -3539,42 +3539,42 @@ function cov_26v3j3638z() {
       },
       "16": {
         start: {
-          line: 38,
-          column: 8
+          line: 42,
+          column: 6
         },
         end: {
-          line: 38,
-          column: 29
+          line: 44,
+          column: 7
         }
       },
       "17": {
         start: {
           line: 43,
-          column: 6
+          column: 8
         },
         end: {
-          line: 45,
-          column: 7
+          line: 43,
+          column: 15
         }
       },
       "18": {
         start: {
-          line: 44,
-          column: 8
+          line: 46,
+          column: 6
         },
         end: {
-          line: 44,
-          column: 15
+          line: 55,
+          column: 9
         }
       },
       "19": {
         start: {
           line: 47,
-          column: 6
+          column: 8
         },
         end: {
-          line: 56,
-          column: 9
+          line: 47,
+          column: 33
         }
       },
       "20": {
@@ -3584,17 +3584,17 @@ function cov_26v3j3638z() {
         },
         end: {
           line: 48,
-          column: 33
+          column: 49
         }
       },
       "21": {
         start: {
-          line: 49,
+          line: 50,
           column: 8
         },
         end: {
-          line: 49,
-          column: 49
+          line: 50,
+          column: 44
         }
       },
       "22": {
@@ -3604,7 +3604,7 @@ function cov_26v3j3638z() {
         },
         end: {
           line: 51,
-          column: 44
+          column: 75
         }
       },
       "23": {
@@ -3613,58 +3613,58 @@ function cov_26v3j3638z() {
           column: 8
         },
         end: {
-          line: 52,
-          column: 75
+          line: 54,
+          column: 17
         }
       },
       "24": {
         start: {
           line: 53,
-          column: 8
+          column: 10
         },
         end: {
-          line: 55,
-          column: 17
+          line: 53,
+          column: 47
         }
       },
       "25": {
         start: {
-          line: 54,
-          column: 10
+          line: 56,
+          column: 6
         },
         end: {
-          line: 54,
-          column: 47
+          line: 56,
+          column: 30
         }
       },
       "26": {
         start: {
-          line: 57,
+          line: 59,
           column: 6
         },
         end: {
-          line: 57,
-          column: 30
+          line: 59,
+          column: 38
         }
       },
       "27": {
         start: {
-          line: 60,
-          column: 6
+          line: 62,
+          column: 17
         },
         end: {
-          line: 60,
-          column: 38
+          line: 62,
+          column: 31
         }
       },
       "28": {
         start: {
           line: 63,
-          column: 17
+          column: 6
         },
         end: {
           line: 63,
-          column: 31
+          column: 62
         }
       },
       "29": {
@@ -3679,51 +3679,41 @@ function cov_26v3j3638z() {
       },
       "30": {
         start: {
-          line: 65,
-          column: 6
+          line: 64,
+          column: 28
         },
         end: {
-          line: 65,
-          column: 62
+          line: 64,
+          column: 45
         }
       },
       "31": {
         start: {
-          line: 65,
-          column: 28
+          line: 67,
+          column: 26
         },
         end: {
-          line: 65,
-          column: 45
+          line: 67,
+          column: 64
         }
       },
       "32": {
         start: {
-          line: 68,
-          column: 26
+          line: 67,
+          column: 45
         },
         end: {
-          line: 68,
-          column: 64
+          line: 67,
+          column: 63
         }
       },
       "33": {
         start: {
           line: 68,
-          column: 45
-        },
-        end: {
-          line: 68,
-          column: 63
-        }
-      },
-      "34": {
-        start: {
-          line: 69,
           column: 6
         },
         end: {
-          line: 69,
+          line: 68,
           column: 27
         }
       }
@@ -3795,7 +3785,7 @@ function cov_26v3j3638z() {
             column: 21
           },
           end: {
-            line: 17,
+            line: 16,
             column: 5
           }
         },
@@ -3806,21 +3796,21 @@ function cov_26v3j3638z() {
         decl: {
           start: {
             line: 15,
-            column: 43
+            column: 40
           },
           end: {
             line: 15,
-            column: 44
+            column: 41
           }
         },
         loc: {
           start: {
             line: 15,
-            column: 52
+            column: 49
           },
           end: {
             line: 15,
-            column: 67
+            column: 64
           }
         },
         line: 15
@@ -3829,396 +3819,396 @@ function cov_26v3j3638z() {
         name: "(anonymous_4)",
         decl: {
           start: {
-            line: 18,
+            line: 17,
             column: 4
           },
           end: {
-            line: 18,
+            line: 17,
             column: 5
           }
         },
         loc: {
           start: {
-            line: 18,
+            line: 17,
             column: 29
           },
           end: {
-            line: 22,
+            line: 21,
             column: 5
           }
         },
-        line: 18
+        line: 17
       },
       "5": {
         name: "(anonymous_5)",
         decl: {
           start: {
-            line: 19,
+            line: 18,
             column: 43
           },
           end: {
-            line: 19,
+            line: 18,
             column: 44
           }
         },
         loc: {
           start: {
-            line: 19,
+            line: 18,
             column: 52
           },
           end: {
-            line: 19,
+            line: 18,
             column: 67
           }
         },
-        line: 19
+        line: 18
       },
       "6": {
         name: "(anonymous_6)",
         decl: {
           start: {
-            line: 24,
+            line: 23,
             column: 8
           },
           end: {
-            line: 24,
+            line: 23,
             column: 9
           }
         },
         loc: {
           start: {
-            line: 24,
+            line: 23,
             column: 19
           },
           end: {
-            line: 31,
+            line: 30,
             column: 7
           }
         },
-        line: 24
+        line: 23
       },
       "7": {
         name: "(anonymous_7)",
         decl: {
           start: {
-            line: 32,
+            line: 31,
             column: 2
           },
           end: {
-            line: 32,
+            line: 31,
             column: 3
           }
         },
         loc: {
           start: {
-            line: 32,
+            line: 31,
             column: 13
           },
           end: {
-            line: 40,
+            line: 39,
             column: 3
           }
         },
-        line: 32
+        line: 31
       },
       "8": {
         name: "(anonymous_8)",
         decl: {
           start: {
-            line: 35,
+            line: 34,
             column: 12
           },
           end: {
-            line: 35,
+            line: 34,
             column: 13
           }
         },
         loc: {
           start: {
-            line: 35,
+            line: 34,
             column: 17
           },
           end: {
-            line: 35,
+            line: 34,
             column: 23
           }
         },
-        line: 35
+        line: 34
       },
       "9": {
         name: "(anonymous_9)",
         decl: {
           start: {
-            line: 36,
+            line: 35,
             column: 12
           },
           end: {
-            line: 36,
+            line: 35,
             column: 13
           }
         },
         loc: {
           start: {
-            line: 36,
+            line: 35,
             column: 22
           },
           end: {
-            line: 39,
+            line: 38,
             column: 7
           }
         },
-        line: 36
+        line: 35
       },
       "10": {
         name: "(anonymous_10)",
         decl: {
           start: {
-            line: 42,
+            line: 41,
             column: 4
           },
           end: {
-            line: 42,
+            line: 41,
             column: 5
           }
         },
         loc: {
           start: {
-            line: 42,
+            line: 41,
             column: 22
           },
           end: {
-            line: 58,
+            line: 57,
             column: 5
           }
         },
-        line: 42
+        line: 41
       },
       "11": {
         name: "(anonymous_11)",
         decl: {
           start: {
-            line: 47,
+            line: 46,
             column: 67
           },
           end: {
-            line: 47,
+            line: 46,
             column: 68
           }
         },
         loc: {
           start: {
-            line: 47,
+            line: 46,
             column: 74
           },
           end: {
-            line: 50,
+            line: 49,
             column: 7
           }
         },
-        line: 47
+        line: 46
       },
       "12": {
         name: "(anonymous_12)",
         decl: {
           start: {
-            line: 50,
+            line: 49,
             column: 16
           },
           end: {
-            line: 50,
+            line: 49,
             column: 17
           }
         },
         loc: {
           start: {
-            line: 50,
+            line: 49,
             column: 22
           },
           end: {
-            line: 56,
+            line: 55,
             column: 7
           }
         },
-        line: 50
+        line: 49
       },
       "13": {
         name: "(anonymous_13)",
         decl: {
           start: {
-            line: 53,
+            line: 52,
             column: 19
           },
           end: {
-            line: 53,
+            line: 52,
             column: 20
           }
         },
         loc: {
           start: {
-            line: 53,
+            line: 52,
             column: 25
           },
           end: {
-            line: 55,
+            line: 54,
             column: 9
           }
         },
-        line: 53
+        line: 52
       },
       "14": {
         name: "(anonymous_14)",
         decl: {
           start: {
-            line: 59,
+            line: 58,
             column: 25
           },
           end: {
-            line: 59,
+            line: 58,
             column: 26
           }
         },
         loc: {
           start: {
-            line: 59,
+            line: 58,
             column: 40
           },
           end: {
-            line: 61,
+            line: 60,
             column: 5
           }
         },
-        line: 59
+        line: 58
       },
       "15": {
         name: "(anonymous_15)",
         decl: {
           start: {
-            line: 62,
+            line: 61,
             column: 24
           },
           end: {
-            line: 62,
+            line: 61,
             column: 25
           }
         },
         loc: {
           start: {
-            line: 62,
+            line: 61,
             column: 40
           },
           end: {
-            line: 66,
+            line: 65,
             column: 5
           }
         },
-        line: 62
+        line: 61
       },
       "16": {
         name: "(anonymous_16)",
         decl: {
           start: {
-            line: 65,
+            line: 64,
             column: 23
           },
           end: {
-            line: 65,
+            line: 64,
             column: 24
           }
         },
         loc: {
           start: {
-            line: 65,
+            line: 64,
             column: 28
           },
           end: {
-            line: 65,
+            line: 64,
             column: 45
           }
         },
-        line: 65
+        line: 64
       },
       "17": {
         name: "(anonymous_17)",
         decl: {
           start: {
-            line: 67,
+            line: 66,
             column: 13
           },
           end: {
-            line: 67,
+            line: 66,
             column: 14
           }
         },
         loc: {
           start: {
-            line: 67,
+            line: 66,
             column: 30
           },
           end: {
-            line: 70,
+            line: 69,
             column: 5
           }
         },
-        line: 67
+        line: 66
       },
       "18": {
         name: "(anonymous_18)",
         decl: {
           start: {
-            line: 68,
+            line: 67,
             column: 40
           },
           end: {
-            line: 68,
+            line: 67,
             column: 41
           }
         },
         loc: {
           start: {
-            line: 68,
+            line: 67,
             column: 45
           },
           end: {
-            line: 68,
+            line: 67,
             column: 63
           }
         },
-        line: 68
+        line: 67
       }
     },
     branchMap: {
       "0": {
         loc: {
           start: {
-            line: 43,
+            line: 42,
             column: 6
           },
           end: {
-            line: 45,
+            line: 44,
             column: 7
           }
         },
         type: "if",
         locations: [{
           start: {
-            line: 43,
+            line: 42,
             column: 6
           },
           end: {
-            line: 45,
+            line: 44,
             column: 7
           }
         }, {
           start: {
-            line: 43,
+            line: 42,
             column: 6
           },
           end: {
-            line: 45,
+            line: 44,
             column: 7
           }
         }],
-        line: 43
+        line: 42
       }
     },
     s: {
@@ -4255,8 +4245,7 @@ function cov_26v3j3638z() {
       "30": 0,
       "31": 0,
       "32": 0,
-      "33": 0,
-      "34": 0
+      "33": 0
     },
     f: {
       "0": 0,
@@ -4283,7 +4272,7 @@ function cov_26v3j3638z() {
       "0": [0, 0]
     },
     _coverageSchema: "1a1c01bbd47fc00a2c39e90264f33305004495a9",
-    hash: "1c29d38c363777791f96f5625719f0f3c1780bb4"
+    hash: "577a728da702fe18122463f4c8819f4d0ac82d44"
   };
   var coverage = global[gcv] || (global[gcv] = {});
   if (!coverage[path] || coverage[path].hash !== hash) {
@@ -4324,29 +4313,28 @@ module.exports = {
     },
     boardDeleted: function boardDeleted(id) {
       cov_26v3j3638z().f[2]++;
-      var deleted = (cov_26v3j3638z().s[5]++, this.boards.findIndex(function (board) {
+      cov_26v3j3638z().s[5]++;
+      this.boards = this.boards.filter(function (board) {
         cov_26v3j3638z().f[3]++;
         cov_26v3j3638z().s[6]++;
-        return board.id === id;
-      }));
-      cov_26v3j3638z().s[7]++;
-      this.boards.splice(deleted, 1);
+        return board.id !== id;
+      });
     },
     boardUpdate: function boardUpdate(id, message) {
       cov_26v3j3638z().f[4]++;
-      var updated = (cov_26v3j3638z().s[8]++, this.boards.findIndex(function (board) {
+      var updated = (cov_26v3j3638z().s[7]++, this.boards.findIndex(function (board) {
         cov_26v3j3638z().f[5]++;
-        cov_26v3j3638z().s[9]++;
+        cov_26v3j3638z().s[8]++;
         return board.id === id;
       }));
-      var board = (cov_26v3j3638z().s[10]++, this.boards[updated]);
-      cov_26v3j3638z().s[11]++;
+      var board = (cov_26v3j3638z().s[9]++, this.boards[updated]);
+      cov_26v3j3638z().s[10]++;
       this.boards[updated] = _objectSpread(_objectSpread({}, board), message);
     }
   },
   data: function data() {
     cov_26v3j3638z().f[6]++;
-    cov_26v3j3638z().s[12]++;
+    cov_26v3j3638z().s[11]++;
     return {
       showByIndex: null,
       loading: true,
@@ -4358,16 +4346,16 @@ module.exports = {
   created: function created() {
     var _this = this;
     cov_26v3j3638z().f[7]++;
-    cov_26v3j3638z().s[13]++;
+    cov_26v3j3638z().s[12]++;
     axios.get('/api/boards').then(function (r) {
       cov_26v3j3638z().f[8]++;
-      cov_26v3j3638z().s[14]++;
+      cov_26v3j3638z().s[13]++;
       return r.data;
     }).then(function (boards) {
       cov_26v3j3638z().f[9]++;
-      cov_26v3j3638z().s[15]++;
+      cov_26v3j3638z().s[14]++;
       _this.loading = false;
-      cov_26v3j3638z().s[16]++;
+      cov_26v3j3638z().s[15]++;
       _this.boards = boards;
     });
   },
@@ -4375,69 +4363,69 @@ module.exports = {
     createNewBoard: function createNewBoard() {
       var _this2 = this;
       cov_26v3j3638z().f[10]++;
-      cov_26v3j3638z().s[17]++;
+      cov_26v3j3638z().s[16]++;
       if (!this.newBoardTitle) {
         cov_26v3j3638z().b[0][0]++;
-        cov_26v3j3638z().s[18]++;
+        cov_26v3j3638z().s[17]++;
         return;
       } else {
         cov_26v3j3638z().b[0][1]++;
       }
       // send api request to create a board
-      cov_26v3j3638z().s[19]++;
+      cov_26v3j3638z().s[18]++;
       axios.post('/api/boards', {
         name: this.newBoardTitle
       }).then(function (r) {
         cov_26v3j3638z().f[11]++;
-        cov_26v3j3638z().s[20]++;
+        cov_26v3j3638z().s[19]++;
         _this2.boards.push(r.data);
-        cov_26v3j3638z().s[21]++;
+        cov_26v3j3638z().s[20]++;
         _this2.$router.push("/board/".concat(r.data.id));
       })["catch"](function () {
         cov_26v3j3638z().f[12]++;
-        cov_26v3j3638z().s[22]++;
+        cov_26v3j3638z().s[21]++;
         // handle error, show error message
         _this2.$root.errorMessage.show = true;
-        cov_26v3j3638z().s[23]++;
+        cov_26v3j3638z().s[22]++;
         _this2.$root.errorMessage.text = 'There was an error creating board';
-        cov_26v3j3638z().s[24]++;
+        cov_26v3j3638z().s[23]++;
         setTimeout(function () {
           cov_26v3j3638z().f[13]++;
-          cov_26v3j3638z().s[25]++;
+          cov_26v3j3638z().s[24]++;
           // hide error message after 4 seconds
           _this2.$root.errorMessage.show = false;
         }, 4000);
       });
-      cov_26v3j3638z().s[26]++;
+      cov_26v3j3638z().s[25]++;
       this.newBoardTitle = '';
     },
     toggleNewBoardInput: function toggleNewBoardInput(flag) {
       cov_26v3j3638z().f[14]++;
-      cov_26v3j3638z().s[27]++;
+      cov_26v3j3638z().s[26]++;
       this.newBoardInputActive = flag;
     },
     updateBoardStarred: function updateBoardStarred(board) {
       cov_26v3j3638z().f[15]++;
-      var flag = (cov_26v3j3638z().s[28]++, !board.starred);
-      cov_26v3j3638z().s[29]++;
+      var flag = (cov_26v3j3638z().s[27]++, !board.starred);
+      cov_26v3j3638z().s[28]++;
       axios.patch("/api/boards/".concat(board.id), {
         starred: flag
       });
-      cov_26v3j3638z().s[30]++;
+      cov_26v3j3638z().s[29]++;
       this.boards.find(function (b) {
         cov_26v3j3638z().f[16]++;
-        cov_26v3j3638z().s[31]++;
+        cov_26v3j3638z().s[30]++;
         return b.id === board.id;
       }).starred = flag;
     },
     starred: function starred(boards) {
       cov_26v3j3638z().f[17]++;
-      var starredBoards = (cov_26v3j3638z().s[32]++, boards.filter(function (b) {
+      var starredBoards = (cov_26v3j3638z().s[31]++, boards.filter(function (b) {
         cov_26v3j3638z().f[18]++;
-        cov_26v3j3638z().s[33]++;
+        cov_26v3j3638z().s[32]++;
         return b.starred === true;
       }));
-      cov_26v3j3638z().s[34]++;
+      cov_26v3j3638z().s[33]++;
       return starredBoards;
     }
   }
